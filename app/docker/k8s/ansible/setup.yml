@@ -1,0 +1,14 @@
+- name: Setup Docker and Kubernetes
+  hosts: k8s
+  become: true
+  tasks:
+    - name: Install Docker
+      apt:
+        name: docker.io
+        state: present
+        update_cache: yes
+
+    - name: Install kubectl
+      apt:
+        name: kubectl
+        state: present
